@@ -17,7 +17,7 @@ COPY src ./src
 COPY migrations ./migrations
 RUN touch src/main.rs && cargo build --release --locked
 
-FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 # curl is only the healthcheck client; the server needs CA roots and nothing
 # else at runtime. Run unprivileged: the API binds 8080 and writes no files.
