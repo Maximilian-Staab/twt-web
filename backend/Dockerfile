@@ -6,7 +6,7 @@
 # Base images are pinned by digest for reproducible builds. To refresh a pin:
 #   docker buildx imagetools inspect <image>:<tag>
 
-FROM rust:1-slim@sha256:b8e062b1c3a80183df83d9ba187cadd2b5ab84bc78d453dbfeb2fccd5f982247 AS build
+FROM rust:1-slim@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS build
 WORKDIR /build
 # cache deps first: build a dummy bin, then swap in the real sources
 COPY Cargo.toml Cargo.lock ./
@@ -17,7 +17,7 @@ COPY src ./src
 COPY migrations ./migrations
 RUN touch src/main.rs && cargo build --release --locked
 
-FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # curl is only the healthcheck client; the server needs CA roots and nothing
 # else at runtime. Run unprivileged: the API binds 8080 and writes no files.
